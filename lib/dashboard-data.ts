@@ -39,8 +39,12 @@ export function mapService(doc: ServiceDoc): ServiceRecord {
     category: doc.category ?? "General",
     description: doc.description ?? "",
     basePrice: Number(doc.basePrice) || 0,
-    duration: doc.duration ?? "",
-    serviceMode: doc.serviceMode === "shop-drop-off" ? "shop-drop-off" : "home-visit",
+    estimatedDuration: doc.estimatedDuration ?? doc.duration ?? "",
+    serviceMode:
+      doc.serviceMode === "Shop Drop-off" ||
+      doc.serviceMode === "shop-drop-off"
+        ? "Shop Drop-off"
+        : "Home Visit",
     serviceArea: doc.serviceArea ?? "",
     image: doc.image ?? "",
     technicianId: doc.technicianId ?? "",
@@ -78,7 +82,14 @@ export function mapBooking(doc: BookingDoc): BookingRecord {
     technicianEmail: doc.technicianEmail ?? "",
     preferredDate: dateValue(doc.preferredDate),
     problemDescription: doc.problemDescription ?? "",
-    status: doc.status ?? "requested",
+    status:
+      doc.status === "accepted" ||
+      doc.status === "in-progress" ||
+      doc.status === "completed" ||
+      doc.status === "rejected" ||
+      doc.status === "cancelled"
+        ? doc.status
+        : "requested",
     paymentStatus: doc.paymentStatus === "paid" ? "paid" : "unpaid",
     createdAt: dateValue(doc.createdAt),
     updatedAt: dateValue(doc.updatedAt),

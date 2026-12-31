@@ -88,13 +88,13 @@ export const APPROVAL_STATUS_META: Record<ApprovalStatus, StatusMeta> = {
 }
 
 export const SERVICE_MODE_META: Record<ServiceMode, string> = {
-  "home-visit": "Home Visit",
-  "shop-drop-off": "Shop Drop-off",
+  "Home Visit": "Home Visit",
+  "Shop Drop-off": "Shop Drop-off",
 }
 
 export const SERVICE_MODE_OPTIONS: { value: ServiceMode; label: string }[] = [
-  { value: "home-visit", label: "Home Visit" },
-  { value: "shop-drop-off", label: "Shop Drop-off" },
+  { value: "Home Visit", label: "Home Visit" },
+  { value: "Shop Drop-off", label: "Shop Drop-off" },
 ]
 
 export const BOOKING_STATUS_OPTIONS: {

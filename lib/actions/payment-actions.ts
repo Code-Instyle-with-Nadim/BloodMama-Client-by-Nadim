@@ -46,7 +46,7 @@ export async function startBookingPayment(
   const amount =
     typeof booking.finalAmount === "number" && booking.finalAmount > 0
       ? booking.finalAmount
-      : booking.basePrice
+      : (booking.basePrice ?? 0)
 
   if (!Number.isFinite(amount) || amount <= 0) {
     return { ok: false, error: "This booking has no payable amount." }

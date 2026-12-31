@@ -72,7 +72,7 @@ function normalizeServiceInput(
     return { ok: false, error: "Estimated duration is required." }
   }
 
-  if (serviceMode !== "home-visit" && serviceMode !== "shop-drop-off") {
+  if (serviceMode !== "Home Visit" && serviceMode !== "Shop Drop-off") {
     return { ok: false, error: "Please choose a service mode." }
   }
 
@@ -124,7 +124,14 @@ export async function createService(
 
   const now = new Date()
   const doc: Omit<ServiceDoc, "_id"> = {
-    ...normalized.value,
+    title: normalized.value.title,
+    category: normalized.value.category,
+    description: normalized.value.description,
+    basePrice: normalized.value.basePrice,
+    estimatedDuration: normalized.value.duration,
+    serviceMode: normalized.value.serviceMode,
+    serviceArea: normalized.value.serviceArea,
+    image: normalized.value.image,
     technicianId: guard.user.id,
     technicianName: guard.user.name || guard.user.email,
     technicianEmail: guard.user.email,
@@ -178,9 +185,19 @@ export async function updateService(
     },
     {
       $set: {
-        ...normalized.value,
+        title: normalized.value.title,
+        category: normalized.value.category,
+        description: normalized.value.description,
+        basePrice: normalized.value.basePrice,
+        estimatedDuration: normalized.value.duration,
+        serviceMode: normalized.value.serviceMode,
+        serviceArea: normalized.value.serviceArea,
+        image: normalized.value.image,
         approvalStatus: "pending",
         updatedAt: new Date(),
+      },
+      $unset: {
+        duration: "",
       },
     }
   )
